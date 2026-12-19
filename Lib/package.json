@@ -1,0 +1,15 @@
+{
+  "name": "@NamelessLiberty/vex-lib",
+  "version": "0.1.0",
+  "description": "Self hosted Link and URL stuff",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "peerDependencies": {
+    "elysia": ">=2.0.0-rc.0"
+  }
+}

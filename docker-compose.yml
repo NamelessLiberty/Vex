@@ -1,0 +1,12 @@
+services:
+  vex:
+    container_name: vex
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.vex
+    ports:
+      - "10013:10013"
+      - "11013:11013"
+    restart: unless-stopped
