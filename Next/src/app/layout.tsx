@@ -1,6 +1,15 @@
-import type { Metadata } from "next";
-import appConfig from "../../../vex.json";
-import "./globals.css";
+import { readFileSync } from "node:fs"
+import { Suspense } from "react"
+import type { Metadata } from "next"
+import { AppMenu, UserMenu } from "@NamelessLiberty/eleuthia-lib/react"
+import { AppProviders } from "../components/app-providers"
+import { AppSidebar, AppSidebarProvider, LanguageProvider, SidebarInset, ThemeProvider } from "@NamelessLiberty/hephaestus"
+import { sidebarConfig } from "../config/sidebar"
+import "./globals.css"
+
+const appConfig = JSON.parse(readFileSync("../vex.json", "utf-8")) as {
+  next: { port: number }
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:" + appConfig.next.port),
@@ -27,12 +36,29 @@ export const metadata: Metadata = {
     description: "Self hosted Link and URL stuff",
     images: ["/logo.png"],
   },
-};
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased font-sans">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" data-theme="amoled" suppressHydrationWarning className="h-full font-sans antialiased">
+      <body className="flex min-h-full flex-col">
+        <ThemeProvider>
+          <LanguageProvider>
+            <AppProviders>
+              <AppSidebarProvider initialConfig={sidebarConfig}>
+                <Suspense>
+                  <AppSidebar
+                    header={<AppMenu currentAppId="vex" />}
+                    footer={<UserMenu />}
+                    hiddenRoutes={["/login", "/register", "/oauth"]}
+                  />
+                </Suspense>
+                <SidebarInset>{children}</SidebarInset>
+              </AppSidebarProvider>
+            </AppProviders>
+          </LanguageProvider>
+        </ThemeProvider>
+      </body>
     </html>
-  );
+  )
 }

@@ -1,1 +1,1 @@
-export type { App as VexApp } from "../../Elysia/src/app";
+export type { App as VexApp } from "../../Elysia/src/app"
