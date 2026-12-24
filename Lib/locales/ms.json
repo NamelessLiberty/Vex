@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Tetapan Vex",
+      "description": "Konfigurasikan keutamaan untuk Vex.",
+      "empty": "Tiada tetapan khusus Vex dikonfigurasikan lagi."
+    }
+  }
+}

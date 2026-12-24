@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "إعدادات Vex",
+      "description": "ضبط تفضيلات Vex.",
+      "empty": "لم يتم ضبط إعدادات خاصة بـ Vex بعد."
+    }
+  }
+}

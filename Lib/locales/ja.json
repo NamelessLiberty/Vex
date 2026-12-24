@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Vex の設定",
+      "description": "Vex の環境設定を構成します。",
+      "empty": "Vex 固有の設定はまだ構成されていません。"
+    }
+  }
+}

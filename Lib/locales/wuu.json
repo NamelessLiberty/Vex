@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Vex 设置",
+      "description": "配置 Vex 个偏好设置。",
+      "empty": "还呒没配置 Vex 专属设置。"
+    }
+  }
+}

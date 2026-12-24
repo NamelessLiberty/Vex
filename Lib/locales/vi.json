@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Cài đặt Vex",
+      "description": "Cấu hình tùy chọn cho Vex.",
+      "empty": "Chưa cấu hình cài đặt riêng cho Vex."
+    }
+  }
+}

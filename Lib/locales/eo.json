@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Agordoj de Vex",
+      "description": "Agordu preferojn por Vex.",
+      "empty": "Neniuj specifaj agordoj por Vex ankoraŭ estas agorditaj."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Vex Ayarları",
+      "description": "Vex için tercihleri yapılandırın.",
+      "empty": "Henüz Vex uygulamasına özgü ayar yapılandırılmadı."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Indstillinger for Vex",
+      "description": "Konfigurer præferencer for Vex.",
+      "empty": "Ingen Vex-specifikke indstillinger konfigureret endnu."
+    }
+  }
+}

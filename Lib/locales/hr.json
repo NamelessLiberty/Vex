@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Postavke aplikacije Vex",
+      "description": "Konfigurirajte postavke za Vex.",
+      "empty": "Još nisu konfigurirane postavke specifične za Vex."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Sovelluksen Vex asetukset",
+      "description": "Määritä sovelluksen Vex asetukset.",
+      "empty": "Sovellukselle Vex ei ole vielä määritetty omia asetuksia."
+    }
+  }
+}

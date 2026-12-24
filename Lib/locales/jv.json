@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Setelan Vex",
+      "description": "Atur preferensi kanggo Vex.",
+      "empty": "Durung ana setelan khusus Vex sing diatur."
+    }
+  }
+}

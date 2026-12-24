@@ -1,0 +1,9 @@
+{
+  "vex": {
+    "settings": {
+      "title": "Nastavení Vex",
+      "description": "Upravte předvolby pro Vex.",
+      "empty": "Pro Vex zatím nejsou nastaveny žádné specifické volby."
+    }
+  }
+}
