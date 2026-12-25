@@ -7,8 +7,9 @@ services:
     env_file:
       - .env.vex
     volumes:
-      - ./vex.json:/app/vex.json
+      - ./vex.json:/app/vex.json:ro
     ports:
-      - "10013:10013"
-      - "11013:11013"
+      # Bound to loopback; use a reverse proxy on the host or shared network for external access.
+      - "127.0.0.1:10013:10013"
+      - "127.0.0.1:11013:11013"
     restart: unless-stopped
