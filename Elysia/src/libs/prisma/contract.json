@@ -4,8 +4,8 @@
   "target": "mongo",
   "profileHash": "67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589",
   "roots": {
-    "config": {
-      "model": "AppConfig",
+    "items": {
+      "model": "Items",
       "namespace": "unbound"
     }
   },
@@ -13,8 +13,15 @@
     "namespaces": {
       "unbound": {
         "models": {
-          "AppConfig": {
+          "Items": {
             "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -22,10 +29,17 @@
                   "kind": "scalar"
                 }
               },
-              "settings": {
-                "nullable": true,
+              "name": {
+                "nullable": false,
                 "type": {
-                  "codecId": "mongo/json@1",
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "ownerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
                   "kind": "scalar"
                 }
               },
@@ -39,13 +53,19 @@
             },
             "relations": {},
             "storage": {
-              "collection": "config",
+              "collection": "items",
               "fields": {
+                "createdAt": {
+                  "field": "createdAt"
+                },
                 "id": {
                   "field": "_id"
                 },
-                "settings": {
-                  "field": "settings"
+                "name": {
+                  "field": "name"
+                },
+                "ownerId": {
+                  "field": "ownerId"
                 },
                 "updatedAt": {
                   "field": "updatedAt"
@@ -62,7 +82,19 @@
       "unbound": {
         "entries": {
           "collection": {
-            "config": {
+            "items": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "ownerId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "ownerId_1"
+                }
+              ],
               "kind": "mongo-collection",
               "validator": {
                 "jsonSchema": {
@@ -72,14 +104,26 @@
                     "_id": {
                       "bsonType": "string"
                     },
-                    "settings": {
-                      "bsonType": ["object", "array", "string", "double", "int", "long", "bool", "null"]
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "name": {
+                      "bsonType": "string"
+                    },
+                    "ownerId": {
+                      "bsonType": "string"
                     },
                     "updatedAt": {
                       "bsonType": "date"
                     }
                   },
-                  "required": ["_id", "updatedAt"]
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "name",
+                    "ownerId",
+                    "updatedAt"
+                  ]
                 },
                 "kind": "mongo-validator",
                 "validationAction": "error",
@@ -92,10 +136,10 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "3ca9901a85ac9ae3d5baeedfd45bdd5690d64269c08b223c8555d587c380df53"
+    "storageHash": "a7d461c515d639c6fb0be1e45b31da090c0faedce0919ef40fa41c1f36250097"
   },
   "execution": {
-    "executionHash": "f27ec15515c386ca890e22dfc1ef26e3375ce9d58d26b1c3e90932db4ac3b1cc",
+    "executionHash": "d868e1dfa7ab4156bb69eb70a9611aefd87fc838c3f852daed145cbf98a1ebee",
     "mutations": {
       "defaults": [
         {
@@ -104,7 +148,18 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "config",
+            "entry": "items",
+            "field": "createdAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "items",
             "field": "updatedAt",
             "namespace": "unbound"
           }

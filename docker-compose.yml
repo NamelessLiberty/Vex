@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
     env_file:
-      - .env.vex
+      - Elysia/.env
     volumes:
       - ./vex.json:/app/vex.json:ro
     ports:

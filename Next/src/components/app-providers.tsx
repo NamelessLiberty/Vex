@@ -3,11 +3,16 @@
 import * as React from "react"
 import { AppProvider } from "@NamelessLiberty/eleuthia-lib/react"
 import type { AppSettingsLoader } from "@NamelessLiberty/eleuthia-lib/react"
+import { publicAppConfig } from "../config/app"
 
 const settingsLoaders: Record<string, AppSettingsLoader> = {
-  vex: () => import("@NamelessLiberty/vex-lib/settings"),
+  [publicAppConfig.id]: () => import("@NamelessLiberty/vex-lib/settings"),
 }
 
 export function AppProviders({ children, isDev = false }: { children: React.ReactNode; isDev?: boolean }) {
-  return <AppProvider settingsLoaders={settingsLoaders} isDev={isDev}>{children}</AppProvider>
+  return (
+    <AppProvider settingsLoaders={settingsLoaders} isDev={isDev}>
+      {children}
+    </AppProvider>
+  )
 }
