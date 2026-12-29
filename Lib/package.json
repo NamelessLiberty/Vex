@@ -15,6 +15,10 @@
     "./settings": {
       "types": "./src/settings.tsx",
       "default": "./src/settings.tsx"
+    },
+    "./treaty": {
+      "types": "./src/treaty.ts",
+      "default": "./src/treaty.ts"
     }
   },
   "peerDependencies": {
@@ -36,5 +40,8 @@
   },
   "devDependencies": {
     "@types/react": "^19.3.4"
+  },
+  "dependencies": {
+    "@elysia/eden": "^2.0.0-rc.2"
   }
 }
