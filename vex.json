@@ -3,7 +3,7 @@
   "name": "Vex",
   "shortName": "Vx",
   "version": "0.1.0",
-  "description": "Self hosted Link and URL stuff",
+  "description": "Link Universe",
   "gradient": "linear-gradient(135deg, #FFE0E0 0%, #FF7A7A 20%, #E02D2D 50%, #8F1515 80%, #3A0808 100%)",
   "infisical": {
     "env": "dev",
