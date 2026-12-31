@@ -1,6 +1,6 @@
 services:
   vex:
-    container_name: vex
+    container_name: ${COMPOSE_CONTAINER_PREFIX:-}vex
     build:
       context: .
       dockerfile: Dockerfile
